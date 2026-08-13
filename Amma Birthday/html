@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Amma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Marcellus&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E7;
+    --cream-deep:#F3E4CC;
+    --gold:#C79A3B;
+    --gold-soft:#E4C77A;
+    --brown:#4A2E22;
+    --brown-soft:#7A5B45;
+    --rose:#D98E73;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: radial-gradient(ellipse at top, var(--cream-deep), var(--cream) 60%);
+    color:var(--brown);
+    font-family:'Poppins', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* floating petals */
+  .petal{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    opacity:0.7;
+    pointer-events:none;
+    animation: fall linear infinite;
+    z-index:1;
+    user-select:none;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(360deg); opacity:0; }
+  }
+
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:56px 24px 100px;
+    position:relative;
+    z-index:2;
+  }
+
+  .eyebrow{
+    text-align:center;
+    letter-spacing:0.35em;
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-family:'Marcellus', serif;
+    text-align:center;
+    font-size:clamp(38px, 9vw, 64px);
+    line-height:1.08;
+    color:var(--brown);
+    margin-bottom:6px;
+  }
+  h1 span{
+    display:block;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:0.5em;
+    color:var(--rose);
+    margin-top:6px;
+  }
+
+  .divider{
+    width:80px;
+    height:2px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin:28px auto;
+  }
+
+  .amma-name{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(26px, 6vw, 34px);
+    color:var(--rose);
+    margin-bottom:40px;
+  }
+
+  /* CAKE + CANDLE SIGNATURE */
+  .cake-stage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin: 20px auto 30px;
+  }
+  .candle-holder{
+    position:relative;
+    width:14px;
+    height:46px;
+    background:linear-gradient(180deg,#fff8ea,#f1dca8);
+    border-radius:3px;
+    box-shadow:0 0 0 1px rgba(199,154,59,0.25) inset;
+  }
+  .flame{
+    position:absolute;
+    top:-26px;
+    left:50%;
+    transform:translateX(-50%);
+    width:14px;
+    height:22px;
+    background:radial-gradient(circle at 50% 70%, #fff3b0, #f7b733 55%, #d9581f 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: drop-shadow(0 0 8px rgba(247,183,51,0.8));
+    animation: flicker 1.4s infinite ease-in-out;
+    transform-origin:bottom center;
+  }
+  @keyframes flicker{
+    0%,100%{ transform:translateX(-50%) scale(1) rotate(-1deg); }
+    50%{ transform:translateX(-50%) scale(1.08,0.95) rotate(2deg); }
+  }
+  .flame.out{ animation:none; opacity:0; }
+
+  .cake{
+    width:220px;
+    height:110px;
+    margin-top:-4px;
+    position:relative;
+  }
+  .tier{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:10px;
+    background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+    box-shadow: 0 6px 14px rgba(74,46,34,0.18);
+  }
+  .tier.top{ width:150px; height:44px; bottom:66px; background:linear-gradient(180deg,#fff2d6,#f0d18f);}
+  .tier.bottom{ width:220px; height:66px; bottom:0; }
+  .drip{
+    position:absolute;
+    bottom:60px; left:50%; transform:translateX(-50%);
+    width:150px; height:14px;
+    background:var(--rose);
+    border-radius:0 0 40px 40px;
+    opacity:0.85;
+  }
+
+  .blow-btn{
+    margin-top:34px;
+    background:transparent;
+    border:1.5px solid var(--gold);
+    color:var(--brown);
+    font-family:'Poppins', sans-serif;
+    font-size:14px;
+    letter-spacing:0.08em;
+    padding:12px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    transition: all 0.35s ease;
+  }
+  .blow-btn:hover{ background:var(--gold); color:#fff8ea; }
+  .blow-btn:disabled{ opacity:0.4; cursor:default; }
+  .hint{
+    margin-top:10px;
+    font-size:12px;
+    color:var(--brown-soft);
+    text-align:center;
+    font-style:italic;
+  }
+
+  /* message reveal */
+  .message-card{
+    max-width:520px;
+    margin:44px auto 0;
+    background:rgba(255,255,255,0.55);
+    border:1px solid rgba(199,154,59,0.35);
+    border-radius:18px;
+    padding:34px 30px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(18px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .message-card.show{ opacity:1; transform:translateY(0); }
+  .message-card p{
+    font-family:'Cormorant Garamond', serif;
+    font-size:20px;
+    line-height:1.75;
+    color:var(--brown);
+  }
+  .message-card p + p{ margin-top:16px; }
+  .signoff{
+    margin-top:22px;
+    font-family:'Marcellus', serif;
+    color:var(--gold);
+    font-size:17px;
+  }
+
+  footer{
+    text-align:center;
+    margin-top:60px;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--brown-soft);
+    opacity:0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal, .flame{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow">Wishing you</div>
+  <h1>Happy Birthday<span>Amma&nbsp;❤</span></h1>
+  <div class="divider"></div>
+  <div class="amma-name">✨ Maheshwari✨</div>
+
+  <div class="cake-stage">
+    <div class="candle-holder">
+      <div class="flame" id="flame"></div>
+    </div>
+    <div class="cake">
+      <div class="tier top"></div>
+      <div class="drip"></div>
+      <div class="tier bottom"></div>
+    </div>
+    <button class="blow-btn" id="blowBtn">🎂 Blow the candle & make a wish</button>
+    <div class="hint">Tap the button — mella oru wish nenachukoo</div>
+  </div>
+
+  <div class="message-card" id="msgCard">
+    <p>Amma, ennaku unga anbu, unga kashtapadu, ellame yeppovume nyabagam irukum. Neenga irundhaale enaku ellame nalla iruku.</p>
+    <p>Inda pirandhanaal la unga munnadi kuppai mari kuni nikkuren — nalla health, nalla santhosham, romba naal en kooda irukka vendumnu kekkuren.</p>
+    <div class="signoff">— Unga pasakara paiyan 💛</div>
+  </div>
+
+  <footer>Made with love, for Amma</footer>
+</div>
+
+<script>
+  // floating petals
+  const emojis = ['🌸','🌼','✨','🌺'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left = Math.random()*100+'vw';
+    p.style.fontSize = (14+Math.random()*14)+'px';
+    p.style.animationDuration = (7+Math.random()*8)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    document.body.appendChild(p);
+  }
+
+  const btn = document.getElementById('blowBtn');
+  const flame = document.getElementById('flame');
+  const card = document.getElementById('msgCard');
+
+  btn.addEventListener('click', () => {
+    flame.classList.add('out');
+    btn.disabled = true;
+    btn.textContent = '🕯️ Wish sent...';
+    setTimeout(()=> card.classList.add('show'), 400);
+  });
+</script>
+
+</body>
+</html>
